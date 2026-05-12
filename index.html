@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadania Formularze</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        .sekcja {
+            background: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+        }
+        .wynik {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #d9534f;
+        }
+        input[type="number"] {
+            width: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sekcja">
+        <h3>1. Wesele</h3>
+        Ilość gości: <input type="number" id="w_goscie" oninput="f1()"> <br>
+        Poprawiny: <input type="checkbox" id="w_poprawiny" onchange="f1()">
+        <div id="r1" class="wynik"></div>
+    </div>
+
+    <div class="sekcja">
+        <h3>2. Pizza</h3>
+        Kilometry: <input type="number" id="p_km" oninput="f2()"> <br>
+        Gdańsk: <input type="checkbox" id="p_gdansk" onchange="f2()">
+        <div id="r2" class="wynik"></div>
+    </div>
+
+    <div class="sekcja">
+        <h3>3. Kalkulator A i B</h3>
+        a: <input type="number" id="ka"> 
+        b: <input type="number" id="kb"> <br>
+        <button onclick="f3(1)">+</button>
+        <button onclick="f3(2)">-</button>
+        <button onclick="f3(3)">*</button>
+        <button onclick="f3(4)">/</button>
+        <button onclick="f3(5)">%</button>
+        <button onclick="f3(6)">INT /</button>
+        <div id="r3" class="wynik"></div>
+    </div>
+
+    <div class="sekcja">
+        <h3>4. Suma wybranych</h3>
+        <input type="number" class="v4"> <input type="checkbox" class="c4" onchange="f4()"> <br>
+        <input type="number" class="v4"> <input type="checkbox" class="c4" onchange="f4()"> <br>
+        <input type="number" class="v4"> <input type="checkbox" class="c4" onchange="f4()"> <br>
+        <input type="number" class="v4"> <input type="checkbox" class="c4" onchange="f4()"> <br>
+        <input type="number" class="v4"> <input type="checkbox" class="c4" onchange="f4()"> <br>
+        <div id="r4" class="wynik"></div>
+    </div>
+
+    <div class="sekcja">
+        <div id="r5" class="wynik"></div>
+        <h3>5. Ogłoszenia</h3>
+        Liczba: <input type="number" id="o_ile"> <br>
+        Stały klient: <input type="checkbox" id="o_staly"> <br>
+        <button onclick="f5()">Oblicz</button>
+    </div>
+
+    <div class="sekcja">
+        <h3>6 & 7. Cegły i Transport</h3>
+        Ilość: <input type="number" id="c_ile"> <br>
+        Premium: <input type="checkbox" id="c_prem"> <br>
+        Kilometry: <input type="number" id="c_km"> <br>
+        <button onclick="f6()">Oblicz</button>
+        <div id="r6" class="wynik"></div>
+    </div>
+
+    <div class="sekcja">
+        <h3>8. Aquapark</h3>
+        Normalne: <input type="number" id="a_n"> <br>
+        Ulgowe: <input type="number" id="a_u"> <br>
+        Godziny: <input type="number" id="a_h"> <br>
+        Karta Dużej Rodziny: <input type="checkbox" id="a_kdr"> <br>
+        <button onclick="f8()">Oblicz</button>
+        <div id="r8" class="wynik"></div>
+    </div>
+
+    <script>
+        function f1() {
+            let n = document.getElementById("w_goscie").value || 0;
+            let suma = n * 100;
+            if (document.getElementById("w_poprawiny").checked) suma *= 1.3;
+            document.getElementById("r1").innerText = "Koszt: " + suma + " zł";
+        }
+
+        function f2() {
+            let km = document.getElementById("p_km").value || 0;
+            let rez = document.getElementById("r2");
+            if (document.getElementById("p_gdansk").checked) {
+                rez.innerText = "Dowieziemy Twoją pizzę za darmo";
+            } else {
+                rez.innerText = "Dowóz będzie Cię kosztował " + (km * 2) + " zł";
+            }
+        }
+
+        function f3(op) {
+            let a = document.getElementById("ka").value;
+            let b = document.getElementById("kb").value;
+            let r = document.getElementById("r3");
+            if (a === "" || b === "") {
+                r.innerText = "Wypełnij oba pola!";
+                return;
+            }
+            a = parseFloat(a); b = parseFloat(b);
+            let w;
+            if (op == 1) w = a + b;
+            if (op == 2) w = a - b;
+            if (op == 3) w = a * b;
+            if (op == 4) w = b != 0 ? a / b : "Błąd";
+            if (op == 5) w = a % b;
+            if (op == 6) w = Math.floor(a / b);
+            r.innerText = "Wynik: " + w;
+        }
+
+        function f4() {
+            let lv = document.getElementsByClassName("v4");
+            let cb = document.getElementsByClassName("c4");
+            let s = 0;
+            for (let i = 0; i < lv.length; i++) {
+                if (cb[i].checked) s += (parseFloat(lv[i].value) || 0);
+            }
+            document.getElementById("r4").innerText = "Suma: " + s;
+        }
+
+        function f5() {
+            let n = parseInt(document.getElementById("o_ile").value) || 0;
+            let c = 0;
+            if (n <= 50) c = n * 2;
+            else if (n <= 100) c = n * 1.5;
+            else c = n * 1;
+            if (document.getElementById("o_staly").checked) c *= 0.8;
+            document.getElementById("r5").innerText = "Koszt: " + c + " zł";
+        }
+
+        function f6() {
+            let n = parseInt(document.getElementById("c_ile").value) || 0;
+            let km = parseFloat(document.getElementById("c_km").value) || 0;
+            let prem = document.getElementById("c_prem").checked;
+            let c_jedn = prem ? 2.6 : 2;
+            let w_jedn = prem ? 1.75 : 1.5;
+            let koszt_c = n * c_jedn;
+            let waga = n * w_jedn;
+            let transport = km * 0.5 * Math.ceil(waga / 10);
+            let typ = prem ? "cegła premium" : "cegła standardowa";
+            document.getElementById("r6").innerText = "Zakupiona ilość cegieł: " + n + ", " + typ + ", koszt: " + koszt_c.toFixed(2) + " zł, waga: " + waga.toFixed(2) + " kg, transport: " + transport.toFixed(2) + " zł";
+        }
+
+        function f8() {
+            let n = parseInt(document.getElementById("a_n").value) || 0;
+            let u = parseInt(document.getElementById("a_u").value) || 0;
+            let h = parseInt(document.getElementById("a_h").value) || 0;
+            let kn, ku;
+            if (h > 4) { kn = n * 50; ku = u * 25; }
+            else { kn = n * 10 * h; ku = u * 5 * h; }
+            let gratisy = Math.floor(u / 15);
+            let cena_n = h > 4 ? 50 : 10 * h;
+            kn -= (Math.min(n, gratisy) * cena_n);
+            let suma = kn + ku;
+            if (document.getElementById("a_kdr").checked) suma *= 0.9;
+            document.getElementById("r8").innerText = "Całkowity koszt wstępu do aquaparku: " + suma.toFixed(2) + " zł";
+        }
+    </script>
+</body>
+</html>
